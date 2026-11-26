@@ -1,0 +1,20 @@
+[default]
+_default:
+    @just --list
+
+install:
+    bun install
+
+check:
+    @just test
+    @just lint
+
+test:
+    bun test
+
+lint:
+    bun check
+    bun fmt --check
+
+fmt:
+    bun fmt
