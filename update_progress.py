@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
+#     "python-dotenv",
 #     "elf",
 #     "tabulate"
 # ]
@@ -9,9 +10,12 @@
 from datetime import datetime
 from pathlib import Path
 
+import dotenv
 from elf import OutputFormat, get_user_status
 from elf.exceptions import StatusFetchError
 from tabulate import tabulate
+
+dotenv.load_dotenv()
 
 current_year = datetime.now().year
 years = list(range(2015, current_year + 1))
