@@ -1,0 +1,20 @@
+name: CI 2026 Typescript
+on:
+  push:
+    branches:
+      - master
+      - "2026-ts-*"
+    paths:
+      - "2026/typescript/**"
+jobs:
+  check-code:
+    name: Check the code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: extractions/setup-just@v3
+      - run: just install
+        working-directory: ./2026/typescript
+      - run: just check
+        working-directory: ./2026/typescript

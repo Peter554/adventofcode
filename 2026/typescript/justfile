@@ -1,0 +1,27 @@
+set dotenv-load
+
+[default]
+_default:
+    @just --list
+
+install:
+    @bun install
+
+check:
+    @just test
+    @just lint
+
+test:
+    @bun test
+
+lint:
+    @bun check
+    @bun fmt --check
+
+fmt:
+    @bun fmt
+
+go day:
+    @cp -r day00 day{{ shell('printf %02d "$1"', day) }}
+    @uvx elf input 2026 {{ day }} > day{{ shell('printf %02d "$1"', day) }}/input.txt
+    @uvx elf open 2026 {{ day }}
