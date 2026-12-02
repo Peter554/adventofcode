@@ -1,3 +1,5 @@
+tmp/
+
 # dependencies (bun install)
 node_modules
 

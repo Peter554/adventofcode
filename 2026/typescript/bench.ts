@@ -1,8 +1,8 @@
-import { resolve } from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+import { basename, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { Glob } from "bun";
-import { run } from "mitata";
+import { bench, group, run } from "mitata";
 
 const FORMATS = ["mitata", "markdown", "json", "quiet"] as const;
 type Format = (typeof FORMATS)[number];
@@ -27,15 +27,30 @@ if (!isFormat(values.format)) {
   process.exit(1);
 }
 
-const files =
-  dirs.length > 0
-    ? dirs.map((dir) => `${dir}/solution.bench.ts`)
-    : [...new Glob("day*/solution.bench.ts").scanSync(import.meta.dir)]
-        .filter((file) => !file.startsWith("day00/"))
-        .sort();
+const dirsToBenchmark = dirs.length
+  ? dirs
+  : readdirSync(import.meta.dir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && /^day\d+$/.test(entry.name))
+      .map((entry) => entry.name)
+      .filter((name) => name !== "day00")
+      .sort();
 
-for (const file of files) {
-  await import(resolve(import.meta.dir, file));
+for (const dir of dirsToBenchmark) {
+  // Resolve against this file, so the cwd doesn't matter.
+  const dirPath = resolve(import.meta.dir, dir);
+
+  if (!existsSync(dirPath)) {
+    console.error(`Directory not found: ${dir}`);
+    process.exit(1);
+  }
+
+  const { part1, part2 } = await import(resolve(dirPath, "solution.ts"));
+  const { default: input } = await import(resolve(dirPath, "input.txt"));
+
+  group(`Day ${Number(basename(dirPath).slice(3))}`, () => {
+    bench("Part 1", () => part1(input));
+    bench("Part 2", () => part2(input));
+  });
 }
 
 await run({ format: values.format });

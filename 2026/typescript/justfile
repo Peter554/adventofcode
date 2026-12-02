@@ -39,3 +39,6 @@ go day:
 
 bench *args:
     @bun bench.ts {{ args }}
+
+update-progress:
+    uv run ../../update_progress.py
