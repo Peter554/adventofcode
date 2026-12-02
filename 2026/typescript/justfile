@@ -25,6 +25,17 @@ fmt:
     @bun fmt
 
 go day:
-    @cp -r day00 day{{ shell('printf %02d "$1"', day) }}
-    @uvx elf input 2026 {{ day }} > day{{ shell('printf %02d "$1"', day) }}/input.txt
-    @uvx elf open 2026 {{ day }}
+    #!/usr/bin/env bash
+    set -euo pipefail
+    num=$(printf %02d {{ day }})
+    dir=day$num
+    if [ -e "$dir" ]; then
+        echo "$dir already exists" >&2
+        exit 1
+    fi
+    cp -r day00 "$dir"
+    uvx elf input 2026 {{ day }} > "$dir/input.txt"
+    uvx elf open 2026 {{ day }}
+
+bench *args:
+    @bun bench.ts {{ args }}

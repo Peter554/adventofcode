@@ -7,7 +7,8 @@
     "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "mitata": "^1.0.34"
   },
   "peerDependencies": {
     "typescript": "^7"
