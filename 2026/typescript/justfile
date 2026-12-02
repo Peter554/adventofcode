@@ -11,12 +11,15 @@ check:
     @just test
     @just lint
 
-test:
-    @bun test
+test *args:
+    @bun test {{ args }}
 
 lint:
-    @bun check
+    @just typecheck
     @bun fmt --check
+
+typecheck *args:
+    @bun check {{ args }}
 
 fmt:
     @bun fmt
