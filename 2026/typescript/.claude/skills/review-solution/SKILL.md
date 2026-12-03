@@ -7,3 +7,4 @@ description: Review a puzzle solution
 - Review the solution for day $0.
 - Do you spot any bugs / correctness issues?
 - Is the solution idiomatic Typescript?
+- Does the solution use functional programming style?

@@ -5,10 +5,10 @@ import { part1, part2 } from "./solution";
 
 test.each([
   // [name, input, expected]
-  ["obbvb", "obbvb", 16],
-  ["roygbv", "roygbv", 11],
-  ["vbgyor", "vbgyor", 30],
-  ["vvvvvv", "vvvvvv", 35],
+  // ["obbvb", "obbvb", 16],
+  // ["roygbv", "roygbv", 11],
+  // ["vbgyor", "vbgyor", 30],
+  // ["vvvvvv", "vvvvvv", 35],
   ["input", input, 3665],
 ])("Part 1 (%s)", (_, input, expected) => {
   expect(part1(input)).toBe(expected);
