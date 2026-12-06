@@ -7,9 +7,9 @@ interface Hashable {
 export class HashSet<T extends Hashable> implements Iterable<T> {
   private readonly entries: Map<string | number, T>;
 
-  constructor(entries: Iterable<T>) {
+  constructor(entries?: Iterable<T>) {
     this.entries = pipe(
-      Array.from(entries),
+      Array.from(entries ?? []),
       map((e): [string | number, T] => [e.hash(), e]),
       (entries) => new Map(entries),
     );

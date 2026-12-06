@@ -23,4 +23,12 @@ export class Point {
   rotateClockwise(): Point {
     return new Point(-this.y, this.x);
   }
+
+  reflectX(): Point {
+    return new Point(this.x, -this.y);
+  }
+
+  reflectY(): Point {
+    return new Point(-this.x, this.y);
+  }
 }
