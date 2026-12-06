@@ -27,4 +27,27 @@ export class HashSet<T extends Hashable> implements Iterable<T> {
   *[Symbol.iterator](): Generator<T> {
     for (const e of this.entries.values()) yield e;
   }
+
+  get size(): number {
+    return this.entries.size;
+  }
+
+  intersection(other: HashSet<T>): HashSet<T> {
+    const commonEntries = [...this.entries.values()].filter((e) =>
+      other.has(e),
+    );
+    return new HashSet(commonEntries);
+  }
+
+  union(other: HashSet<T>): HashSet<T> {
+    const allEntries = [...this.entries.values(), ...other.entries.values()];
+    return new HashSet(allEntries);
+  }
+
+  pop(): T | undefined {
+    const firstEntry = this.entries.values().next().value;
+    if (firstEntry === undefined) return undefined;
+    this.entries.delete(firstEntry.hash());
+    return firstEntry;
+  }
 }
