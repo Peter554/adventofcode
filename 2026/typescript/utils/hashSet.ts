@@ -24,6 +24,10 @@ export class HashSet<T extends Hashable> implements Iterable<T> {
     return this.entries.has(e.hash());
   }
 
+  clear(): void {
+    this.entries.clear();
+  }
+
   *[Symbol.iterator](): Generator<T> {
     for (const e of this.entries.values()) yield e;
   }

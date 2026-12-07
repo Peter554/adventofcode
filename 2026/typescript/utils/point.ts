@@ -20,6 +20,14 @@ export class Point {
     return new Point(this.x - other.x, this.y - other.y);
   }
 
+  mul(n: number): Point {
+    return new Point(this.x * n, this.y * n);
+  }
+
+  div(n: number): Point {
+    return new Point(this.x / n, this.y / n);
+  }
+
   rotateClockwise(): Point {
     return new Point(-this.y, this.x);
   }
