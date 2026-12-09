@@ -39,4 +39,8 @@ export class Point {
   reflectY(): Point {
     return new Point(-this.x, this.y);
   }
+
+  manhattanDistance(other: Point): number {
+    return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
+  }
 }

@@ -4,8 +4,8 @@ interface Hashable {
   hash(): string | number;
 }
 
-export class HashSet<T extends Hashable> implements Iterable<T> {
-  private readonly entries: Map<string | number, T>;
+export class ReadonlyHashSet<T extends Hashable> implements Iterable<T> {
+  protected readonly entries: Map<string | number, T>;
 
   constructor(entries?: Iterable<T>) {
     this.entries = pipe(
@@ -15,17 +15,8 @@ export class HashSet<T extends Hashable> implements Iterable<T> {
     );
   }
 
-  add(e: T): this {
-    this.entries.set(e.hash(), e);
-    return this;
-  }
-
   has(e: T): boolean {
     return this.entries.has(e.hash());
-  }
-
-  clear(): void {
-    this.entries.clear();
   }
 
   *[Symbol.iterator](): Generator<T> {
@@ -46,6 +37,21 @@ export class HashSet<T extends Hashable> implements Iterable<T> {
   union(other: HashSet<T>): HashSet<T> {
     const allEntries = [...this.entries.values(), ...other.entries.values()];
     return new HashSet(allEntries);
+  }
+}
+
+export class HashSet<T extends Hashable> extends ReadonlyHashSet<T> {
+  add(e: T): this {
+    this.entries.set(e.hash(), e);
+    return this;
+  }
+
+  delete(e: T): boolean {
+    return this.entries.delete(e.hash());
+  }
+
+  clear(): void {
+    this.entries.clear();
   }
 
   pop(): T | undefined {

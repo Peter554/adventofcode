@@ -4,8 +4,10 @@ interface Hashable {
   hash(): string | number;
 }
 
-export class HashMap<K extends Hashable, V> implements Iterable<[K, V]> {
-  private readonly entries: Map<string | number, [K, V]>;
+export class ReadonlyHashMap<K extends Hashable, V> implements Iterable<
+  [K, V]
+> {
+  protected readonly entries: Map<string | number, [K, V]>;
 
   constructor(entries?: Iterable<[K, V]>) {
     this.entries = pipe(
@@ -19,11 +21,6 @@ export class HashMap<K extends Hashable, V> implements Iterable<[K, V]> {
     return this.entries.get(k.hash())?.[1];
   }
 
-  set(k: K, v: V): this {
-    this.entries.set(k.hash(), [k, v]);
-    return this;
-  }
-
   has(k: K): boolean {
     return this.entries.has(k.hash());
   }
@@ -34,5 +31,12 @@ export class HashMap<K extends Hashable, V> implements Iterable<[K, V]> {
 
   get size(): number {
     return this.entries.size;
+  }
+}
+
+export class HashMap<K extends Hashable, V> extends ReadonlyHashMap<K, V> {
+  set(k: K, v: V): this {
+    this.entries.set(k.hash(), [k, v]);
+    return this;
   }
 }
