@@ -97,8 +97,9 @@ const shortestPathMundane = (move: Move, rooms: Map<string, Room>): number => {
   const room = rooms.get(move.room)!;
   const map = room.mundane;
 
-  const startPoint = getSidePoint(map, move.fromSide);
-  const goalPoint = getSidePoint(map, move.toSide);
+  // Assumption: The shortest path will be from the midpoint of each side (holds for the given input)
+  const startPoint = getSideMiddlePoint(map, move.fromSide);
+  const goalPoint = getSideMiddlePoint(map, move.toSide);
 
   const queue = new FlatQueue<[number, Point]>();
   queue.push([0, startPoint], 0);
@@ -157,8 +158,10 @@ const shortestPathRecursive = (
 ): number => {
   const map = rooms.get(move.room)!.recursive;
 
-  const startPoint = getSidePoint(map, move.fromSide);
-  const goalPoint = getSidePoint(map, move.toSide);
+  // Assumption: The shortest path will be from the midpoint of each side (holds for the given input)
+  const startPoint = getSideMiddlePoint(map, move.fromSide);
+  const goalPoint = getSideMiddlePoint(map, move.toSide);
+
   const startPosition = new Position(startPoint, move.fromSide);
   const goalPosition = new Position(goalPoint, move.toSide);
 
@@ -208,7 +211,7 @@ const shortestPathRecursive = (
   return Infinity;
 };
 
-const getSidePoint = (
+const getSideMiddlePoint = (
   map: HashMap<Point, string> | HashSet<Point>,
   side: RoomSide,
 ): Point => {
