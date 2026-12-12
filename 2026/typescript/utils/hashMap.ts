@@ -29,6 +29,10 @@ export class ReadonlyHashMap<K extends Hashable, V> implements Iterable<
     for (const e of this.entries.values()) yield e;
   }
 
+  *keys(): Generator<K> {
+    for (const e of this.entries.values()) yield e[0];
+  }
+
   get size(): number {
     return this.entries.size;
   }

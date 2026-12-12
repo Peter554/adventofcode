@@ -23,6 +23,10 @@ export class ReadonlyHashSet<T extends Hashable> implements Iterable<T> {
     for (const e of this.entries.values()) yield e;
   }
 
+  *keys(): Generator<T> {
+    for (const e of this.entries.values()) yield e;
+  }
+
   get size(): number {
     return this.entries.size;
   }
