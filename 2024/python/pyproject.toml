@@ -4,10 +4,7 @@ version = "0.1.0"
 description = "Advent of Code 2024"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = [
-    "z3-solver>=4.15.4.0",
-]
-
+dependencies = ["z3-solver>=4.15.4.0"]
 
 
 [build-system]
@@ -16,10 +13,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "deptry>=0.24.0",
-    "pdoc>=16.0.0",
-    "pytest>=9.0.2",
-    "rich>=14.3.1",
-    "ruff>=0.14.10",
-    "ty>=0.0.8",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
 ]
