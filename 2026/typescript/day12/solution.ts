@@ -4,6 +4,19 @@ import { HashMap } from "../utils/hashMap";
 import { HashSet } from "../utils/hashSet";
 import { Point } from "../utils/point";
 
+// [Note: Input special properties]
+//
+// At the mundane level, each room has connections between certain sides.
+// e.g. J r v have no connections, B T q connect only left to right, ...
+//
+// At level-1 all the off-middle entrances lead to dead ends and
+// the room has the same connection structure as the corresponding mundane room.
+// e.g. again J r v have no connections, B T q connect only left to right, ...
+//
+// This self-similar structure implies that the structure will be the same at all levels
+// => all off-middle entrances are dead ends
+// => again J r v have no connections, B T q connect only left to right, ...
+
 export const part1 = (input: string, expansions: number): number => {
   const rooms = parseInput(input);
   return costToMove(
@@ -97,7 +110,7 @@ const shortestPathMundane = (move: Move, rooms: Map<string, Room>): number => {
   const room = rooms.get(move.room)!;
   const map = room.mundane;
 
-  // Assumption: The shortest path will be from the midpoint of each side (holds for the given input)
+  // See [Note: Input special properties]
   const startPoint = getSideMiddlePoint(map, move.fromSide);
   const goalPoint = getSideMiddlePoint(map, move.toSide);
 
@@ -158,7 +171,7 @@ const shortestPathRecursive = (
 ): number => {
   const map = rooms.get(move.room)!.recursive;
 
-  // Assumption: The shortest path will be from the midpoint of each side (holds for the given input)
+  // See [Note: Input special properties]
   const startPoint = getSideMiddlePoint(map, move.fromSide);
   const goalPoint = getSideMiddlePoint(map, move.toSide);
 
