@@ -3,16 +3,14 @@ on:
   push:
     branches:
       - master
-      - '2023-rs-*'
+      - "2023-rs-*"
     paths:
-      - '2023/rust/**'
+      - "2023/rust/**"
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
-      - name: Install taskfile
-        run: sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin
-      - name: Check
-        run: task check RELEASE=1
+      - uses: extractions/setup-just@v3
+      - run: just check
         working-directory: ./2023/rust/aoc
