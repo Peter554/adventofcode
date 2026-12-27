@@ -9,7 +9,6 @@ export DAY=$(printf "%02d" $1)
 
 mkdir ./src/day$DAY
 
-touch ./src/day$DAY/sample
 touch ./src/day$DAY/input
 
 touch ./src/day$DAY/mod.rs
@@ -34,18 +33,12 @@ mod tests {
 
     #[test]
     fn test_part1() {
-        let input_path = Path::new("./src/day$DAY/sample");
-        assert_eq!(part1(input_path).unwrap(), 42);
-
         let input_path = Path::new("./src/day$DAY/input");
         assert_eq!(part1(input_path).unwrap(), 42);
     }
 
     #[test]
     fn test_part2() {
-        let input_path = Path::new("./src/day$DAY/sample");
-        assert_eq!(part2(input_path).unwrap(), 42);
-
         let input_path = Path::new("./src/day$DAY/input");
         assert_eq!(part2(input_path).unwrap(), 42);
     }
