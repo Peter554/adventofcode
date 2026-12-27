@@ -1,0 +1,21 @@
+[default]
+_default:
+    @just --list
+
+check:
+    @just test
+    @just lint
+
+test:
+    @cargo test
+
+lint:
+    @cargo clippy --all-targets --all-features -- -D warnings
+    @cargo fmt --check
+
+fmt:
+    @cargo fmt
+
+fix:
+    @cargo clippy --all-targets --all-features --fix --allow-staged
+    @just fmt
