@@ -12,11 +12,13 @@ enum_dispatch = "0.3.13"
 indexmap = "2.12.1"
 itertools = "0.14.0"
 maplit = "1.0.2"
+nalgebra = "0.35.0"
 num = "0.4.3"
 pest = "2.8.4"
 pest_derive = "2.8.4"
 regex = "1.12.2"
 slotmap = "1.1.1"
+z3 = { version = "0.25.2", features = ["gh-release"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
