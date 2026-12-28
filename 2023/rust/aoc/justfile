@@ -1,3 +1,5 @@
+release := if env("RELEASE", "0") == "1" { "--release" } else { "" }
+
 [default]
 _default:
     @just --list
@@ -7,7 +9,7 @@ check:
     @just lint
 
 test:
-    @cargo test
+    @cargo test {{ release }}
 
 lint:
     @cargo clippy --all-targets --all-features -- -D warnings
